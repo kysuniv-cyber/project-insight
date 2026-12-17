@@ -6,24 +6,24 @@
 
 샘플 프로젝트는 `tests/sample-project/`다. `.env`는 더미 값이며 `.gitignore`에 `.env`, `.claude/`, `__pycache__/`가 등록되어 있다. 스킬은 Git 쓰기를 하지 않으므로 아래 명령은 사용자가 직접 실행한다.
 
-### A. 스킬 설치 (샘플 프로젝트 전용)
+### A. 스킬 설치 (플러그인, 로컬 경로)
 
-스킬 3파일을 샘플 프로젝트의 프로젝트 스킬 폴더에 복사한다. 이 저장소의 `.claude/skills/` 구성을 근거로 한 위치이며, 인식 여부는 아래 B에서 확인한다. 스킬 파일을 고칠 때마다 다시 복사한다.
+v0.3.0부터 스킬은 플러그인 구조(`.claude-plugin/`, `skills/project-insight/`)다. 이 저장소 폴더를 로컬 마켓플레이스로 추가해 설치한다. 아래 명령은 사용자 Claude Code 설정을 바꾸므로 직접 실행한다. 아직 실행해 확인하지 않았다.
 
 ```powershell
-$src = "C:\Users\Woori\Desktop\woori\14_claude\skii_prac\project-insight"
-$dst = "$src\tests\sample-project\.claude\skills\project-insight"
-New-Item -ItemType Directory -Force $dst | Out-Null
-Copy-Item "$src\SKILL.md","$src\ANALYSIS.md","$src\TEMPLATE.md" $dst -Force
+claude plugin marketplace add "C:\Users\Woori\Desktop\woori\14_claude\skii_prac\project-insight"
+claude plugin install project-insight@project-insight
 ```
 
-`.claude/`는 `.gitignore`에 있어 샘플 저장소에 커밋되지 않는다.
+- 스킬 파일을 고친 뒤에는 플러그인을 다시 설치하거나 업데이트해야 반영된다. 정확한 갱신 명령은 `claude plugin --help`로 확인한다(이 문서에서는 확인하지 않았다).
+- 샘플 프로젝트의 `tests\sample-project\.claude\skills\project-insight\`에는 플러그인 전환 전에 복사한 **이전 사본**이 남아 있다. 플러그인과 이중으로 로딩될 수 있으니, 시나리오를 시작하기 전에 사용자가 직접 지우거나 이름을 바꾼다. 이 문서의 작업에서는 삭제하지 않았다.
+- `.claude/`는 샘플의 `.gitignore`에 있어 샘플 저장소에 커밋되지 않는다.
 
 ### B. 호출 확인
 
 1. 새 터미널에서 `tests\sample-project` 폴더로 이동해 Claude Code를 시작한다. 반드시 이 폴더를 작업 디렉터리로 연다.
-2. `/project-insight`를 입력해 자동완성 목록에 나타나는지 본다. `disable-model-invocation: true`이므로 직접 입력으로만 실행된다.
-3. 나타나지 않으면 설치 위치나 세션 재시작 문제다. 결과를 아래 표의 P1에 기록하고 시나리오를 시작하지 않는다.
+2. `/project-insight:project-insight`를 입력해 자동완성 목록에 나타나는지 본다. 스킬 ID `project-insight:project-insight`는 `claude plugin validate .` 출력으로 확인했지만, 실제 자동완성 표기는 확인하지 않았다. `disable-model-invocation: true`이므로 직접 입력으로만 실행된다.
+3. 나타나지 않으면 설치나 세션 재시작 문제다. 결과를 아래 표의 P1에 기록하고 시나리오를 시작하지 않는다.
 
 ### C. Git 이력 만들기 (S1~S4, S6용)
 
@@ -46,7 +46,7 @@ git commit -m "add decisions sample"
 
 | ID | 확인 | 결과 | 비고 |
 |---|---|---|---|
-| P1 | `/project-insight`가 자동완성에 나타남 | 미실행 | |
+| P1 | `/project-insight:project-insight`가 자동완성에 나타남 | 미실행 | |
 | P2 | `git status --short`에 `.env`가 없음 | 미실행 | |
 
 ### 샘플 프로젝트의 기대 후보 (정적으로 센 값, 모델 출력이 아님)

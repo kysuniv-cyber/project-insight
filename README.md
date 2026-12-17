@@ -33,11 +33,11 @@
 
 ## 전체 분석 워크플로우
 
-모든 모드의 공통 흐름이다(`SKILL.md`의 실행 흐름).
+모든 모드의 공통 흐름이다(`skills/project-insight/SKILL.md`의 실행 흐름).
 
 ```mermaid
 flowchart TD
-    A["/project-insight 모드 인자 옵션"] --> B["1. 기준 위치 결정<br/>Git 루트, 없으면 현재 폴더<br/>브랜치, HEAD, 미커밋 여부 기록"]
+    A["/project-insight:project-insight 모드 인자 옵션"] --> B["1. 기준 위치 결정<br/>Git 루트, 없으면 현재 폴더<br/>브랜치, HEAD, 미커밋 여부 기록"]
     B --> C["2. 저장 위치 결정<br/>--path, 기존 project-insight/, 루트의 project-insight/"]
     C --> D["3. ANALYSIS.md에서 실행할 모드의 절만 읽기<br/>README, 진입점, 의존성, 핵심 모듈, 테스트 순서"]
     D --> E{"문서를 쓰는가"}
@@ -48,7 +48,7 @@ flowchart TD
     H --> I["최종 응답<br/>모드, 생성한 문서, 핵심 발견, 확인 필요 사항, 테스트 여부"]
 ```
 
-`report` 모드의 상세 흐름이다(`ANALYSIS.md`의 report 절).
+`report` 모드의 상세 흐름이다(`skills/project-insight/ANALYSIS.md`의 report 절).
 
 ```mermaid
 flowchart TD
@@ -69,27 +69,33 @@ flowchart TD
 
 ### 설치
 
-저장소의 `SKILL.md`, `ANALYSIS.md`, `TEMPLATE.md` 3개 파일을 분석할 프로젝트의 `.claude/skills/project-insight/`에 복사한다.
+Claude Code 마켓플레이스 플러그인(`project-insight@project-insight`, v0.3.0)으로 설치한다.
 
-```powershell
-$dst = "<분석할 프로젝트>\.claude\skills\project-insight"
-New-Item -ItemType Directory -Force $dst | Out-Null
-Copy-Item SKILL.md, ANALYSIS.md, TEMPLATE.md $dst -Force
+```bash
+claude plugin marketplace add kysuniv-cyber/project-insight
+claude plugin install project-insight@project-insight
 ```
 
-- 분석할 프로젝트 폴더에서 Claude Code를 새로 시작한다.
-- 이 스킬은 `disable-model-invocation: true`라서 `/project-insight`를 직접 입력할 때만 실행된다.
-- 개인 전체 설정 위치(`~/.claude/skills/`) 설치는 확인하지 않았다.
+Claude Code 안에서는 다음 한 줄로도 설치할 수 있다(`claude plugin validate`가 안내한 문법이며, 직접 설치해 확인하지는 않았다).
+
+```text
+/plugin install project-insight --marketplace kysuniv-cyber/project-insight
+```
+
+- 설치 후 Claude Code를 새로 시작한다.
+- 이 스킬은 `disable-model-invocation: true`라서 직접 입력할 때만 실행된다.
+- 스킬 ID는 `project-insight:project-insight`(`claude plugin validate` 출력으로 확인)이고, 호출은 `/project-insight:project-insight`다. 설치 후 자동완성에 실제로 이 이름으로 뜨는지는 확인하지 않았다.
+- 로컬 개발용: 이 저장소 폴더를 마켓플레이스로 추가해 시험할 수 있다(`claude plugin marketplace add <이 저장소 경로>`). 절차는 [TEST.md](TEST.md)에 있다.
 
 ### 사용
 
 ```text
-/project-insight                      # 기본 모드: report
-/project-insight recover              # 누락된 기록 복원 초안
-/project-insight recover --top 3      # 심층 복원 3개
-/project-insight record DI-R-20261217-1737   # 초안을 확정 기록으로 승격
-/project-insight why threshold
-/project-insight report --split
+/project-insight:project-insight                      # 기본 모드: report
+/project-insight:project-insight recover              # 누락된 기록 복원 초안
+/project-insight:project-insight recover --top 3      # 심층 복원 3개
+/project-insight:project-insight record DI-R-20261217-1737   # 초안을 확정 기록으로 승격
+/project-insight:project-insight why threshold
+/project-insight:project-insight report --split
 ```
 
 ## 명령어별 설명
@@ -158,9 +164,14 @@ Copy-Item SKILL.md, ANALYSIS.md, TEMPLATE.md $dst -Force
 ## 저장소 구성
 
 ```text
-SKILL.md      공통 규칙, 명령어, 실행 흐름
-ANALYSIS.md   모드별 분석 절차, UA 연계
-TEMPLATE.md   REPORT.md, DECISIONS.md 양식
-TEST.md       검증 시나리오와 결과 기록
-README.md     이 문서
+.claude-plugin/
+  plugin.json        플러그인 매니페스트(이름, 버전 0.3.0, 개발자)
+  marketplace.json   마켓플레이스 매니페스트(source: ./)
+skills/project-insight/
+  SKILL.md           공통 규칙, 명령어, 실행 흐름
+  ANALYSIS.md        모드별 분석 절차, UA 연계
+  TEMPLATE.md        REPORT.md, DECISIONS.md 양식
+TEST.md              검증 시나리오와 결과 기록
+README.md            이 문서
+LICENSE              MIT
 ```

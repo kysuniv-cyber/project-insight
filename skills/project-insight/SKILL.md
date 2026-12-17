@@ -13,9 +13,11 @@ disable-model-invocation: true
 
 ## 파일 구성과 읽는 순서
 
+보조 파일은 이 파일이 있는 스킬 디렉터리 기준으로 참조한다. 분석 대상 프로젝트에서 찾지 않는다.
+
 - `SKILL.md`(이 파일): 공통 규칙, 명령어, 실행 흐름. 항상 읽는다.
-- `ANALYSIS.md`: 모드별 분석 절차와 UA 연계. 실행할 모드의 절만 읽는다.
-- `TEMPLATE.md`: REPORT.md, DECISIONS.md 양식. 문서를 쓰는 시점에만 읽는다.
+- [ANALYSIS.md](ANALYSIS.md): 모드별 분석 절차와 UA 연계. 실행할 모드의 절만 읽는다.
+- [TEMPLATE.md](TEMPLATE.md): REPORT.md, DECISIONS.md 양식. 문서를 쓰는 시점에만 읽는다.
 
 공통 규칙은 이 파일에만 있다. 다른 파일은 여기를 참조한다.
 

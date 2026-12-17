@@ -1,0 +1,12 @@
+{
+  "name": "project-insight",
+  "version": "0.3.0",
+  "description": "코드·문서·Git 이력에서 설계 결정의 이유와 결과를 찾아 팀 기술 회고 보고서로 남기는 스킬",
+  "author": {
+    "name": "kysuniv-cyber"
+  },
+  "homepage": "https://github.com/kysuniv-cyber/project-insight",
+  "repository": "https://github.com/kysuniv-cyber/project-insight",
+  "license": "MIT",
+  "keywords": ["retrospective", "decision-record", "documentation"]
+}

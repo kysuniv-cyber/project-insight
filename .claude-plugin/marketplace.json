@@ -1,0 +1,14 @@
+{
+  "name": "project-insight",
+  "owner": {
+    "name": "kysuniv-cyber"
+  },
+  "description": "Project Insight 마켓플레이스",
+  "plugins": [
+    {
+      "name": "project-insight",
+      "source": "./",
+      "description": "코드·문서·Git 이력에서 설계 결정의 이유와 결과를 찾아 팀 기술 회고 보고서로 남기는 스킬"
+    }
+  ]
+}
